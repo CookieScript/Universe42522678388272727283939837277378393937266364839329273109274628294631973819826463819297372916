@@ -286,18 +286,18 @@ end)
 Corner:Clone().Parent = SearchBar
 SearchBar.Parent = BackFrame
 
-local function openemotes(name, state, input)
-	if state == Enum.UserInputState.Begin then
+local function ToggleEmotesMenu(actionName, inputState, inputObject)
+	if inputState == Enum.UserInputState.Begin then
 		BackFrame.Visible = not BackFrame.Visible
-		Open.Text = "Open"
+		Open.Text = BackFrame.Visible and "Close" or "Open"
 	end
+	return Enum.ContextActionResult.Sink
 end
 
-ContextActionService:BindCoreActionAtPriority(
-	"Emote Menu",
-	openemotes,
-	true,
-	2001,
+ContextActionService:BindCoreAction(
+	"ToggleEmotesMenu",
+	ToggleEmotesMenu,
+	false,
 	Enum.KeyCode.Comma
 )
 
